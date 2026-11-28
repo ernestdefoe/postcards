@@ -68,6 +68,8 @@ function coverView(item: DiscussionListItem, cover: Cover, layout: Layout): Mith
           'Postcard-panel ' +
           (lightText(cover.tag?.color() || app.forum.attribute<string>('themePrimaryColor')) ? 'Postcard-panel--onDark' : 'Postcard-panel--onLight')
         }
+        // ernestdefoe/livery publishes --tag-text on [data-tag-vars="<slug>"]; the panel uses it when present.
+        data-tag-vars={cover.tag ? cover.tag.slug() : undefined}
         aria-hidden="true"
       >
         <span className="Postcard-letter">{Array.from(discussion.title().trim())[0]?.toUpperCase()}</span>

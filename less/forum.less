@@ -235,13 +235,15 @@ html:not(#x-hi) {
   place-items: center;
   background: var(--postcard-tag, var(--primary-color));
 }
-// The panel's own color decides its text color, not the theme: a literal
-// is right here because the background is the tag's color in every theme.
+// The panel's own color decides its text color, not the theme: a literal is
+// right here because the background is the tag's color in every theme. When
+// ernestdefoe/livery is installed, its --tag-text for the tag (published on
+// the panel's [data-tag-vars] attribute) wins.
 .Postcard-panel--onDark {
-  color: #fff;
+  color: var(--tag-text, #fff);
 }
 .Postcard-panel--onLight {
-  color: #1b1d21;
+  color: var(--tag-text, #1b1d21);
 }
 .Postcard-letter {
   font-size: 54px;
