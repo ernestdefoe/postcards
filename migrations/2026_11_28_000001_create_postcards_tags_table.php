@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use ErnestDefoe\Postcards\Cover\CoverStore;
+use ErnestDefoe\Postcards\TagStyles;
 use Flarum\Database\Migration;
+use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Filesystem\Factory;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Schema\Builder;
@@ -28,9 +30,10 @@ $create = Migration::createTable('postcards_tags', function (Blueprint $table): 
 
 return [
     'up' => $create['up'],
-    // Purging the extension deletes the cover files it stored, then the table.
+    // Purging the extension deletes the cover files it stored, their cached map, then the table.
     'down' => function (Builder $schema) use ($create): void {
         CoverStore::purge(resolve(Factory::class));
+        resolve(Cache::class)->forget(TagStyles::CACHE_KEY);
         $create['down']($schema);
     },
 ];

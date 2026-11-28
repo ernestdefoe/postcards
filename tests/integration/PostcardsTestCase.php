@@ -19,10 +19,13 @@ abstract class PostcardsTestCase extends TestCase
 {
     protected const BROWSER = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 
+    /** @var list<string> */
+    protected array $alsoEnable = [];
+
     protected function setUp(): void
     {
         parent::setUp();
-        $this->extension('flarum-tags', 'flarum-markdown', 'ernestdefoe-postcards');
+        $this->extension('flarum-tags', 'flarum-markdown', ...$this->alsoEnable, ...['ernestdefoe-postcards']);
 
         $this->prepareDatabase([
             User::class => [

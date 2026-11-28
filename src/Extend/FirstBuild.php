@@ -2,10 +2,13 @@
 
 namespace ErnestDefoe\Postcards\Extend;
 
+use ErnestDefoe\Postcards\Cover\UploadResolver;
+use ErnestDefoe\Postcards\Integration\FofUploads;
 use ErnestDefoe\Postcards\Job\RebuildCards;
 use Flarum\Extend\ExtenderInterface;
 use Flarum\Extend\LifecycleInterface;
 use Flarum\Extension\Extension;
+use Flarum\Extension\ExtensionManager;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Queue\Queue;
 
@@ -27,6 +30,13 @@ class FirstBuild implements ExtenderInterface, LifecycleInterface
 
     public function onEnable(Container $container, Extension $extension): void
     {
+        // Postcards' own extenders haven't run in this request, so the
+        // fof/upload binding extend.php makes isn't there yet: make it here,
+        // or a build on the sync queue would miss pictures stored by uuid.
+        if ($container->make(ExtensionManager::class)->isEnabled('fof-upload')) {
+            $container->bind(UploadResolver::class, FofUploads::class);
+        }
+
         $this->queue($container->make(Queue::class));
     }
 

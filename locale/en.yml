@@ -75,10 +75,10 @@ ernestdefoe-postcards:
       heading: Tools
       rebuild_help: Postcards picks each discussion's cover and excerpt when its first post is written or edited. Rebuild does it again for every discussion, for example after a big import.
       rebuild: Rebuild covers
-      rebuild_queued: Rebuilding covers, 200 discussions at a time. It runs in the background.
+      rebuild_queued: Rebuilding covers, 200 discussions at a time. With a queue worker it finishes in the background.
       import_help: Copies the view counts from FoF Discussion Views or michaelbelgium's Discussion Views into Postcards' counter, so you keep them if you remove that extension. Running it twice is safe.
       import: Import view counts
-      import_queued: Importing view counts in the background.
+      import_queued: Importing view counts. With a queue worker it finishes in the background.
 
   api:
     busy: That cover is being changed right now. Please try again in a moment.

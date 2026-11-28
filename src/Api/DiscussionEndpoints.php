@@ -13,7 +13,9 @@ use Illuminate\Database\ConnectionInterface;
 /**
  * The admin page's two tools, as actions on the discussions resource:
  * POST /api/discussions/postcards-rebuild and /postcards-import-views. Both
- * only queue a job; the work happens 200–500 discussions at a time.
+ * queue a job that works 200–500 discussions at a time. With a queue worker
+ * it runs in the background; on the sync queue it runs in this request, for
+ * at most Job\ChunkedJob::BUDGET_SECONDS.
  */
 class DiscussionEndpoints
 {

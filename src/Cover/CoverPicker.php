@@ -37,7 +37,7 @@ class CoverPicker
     ];
 
     /** Elements whose text should not run into the next block's. */
-    private const BLOCKS = ['P', 'p', 'LI', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'BR', 'br', 'QUOTE', 'BLOCKQUOTE', 'DIV', 'TR', 'TD', 'TH', 'LIST', 'HR'];
+    private const BLOCKS = ['P', 'p', 'LI', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'BR', 'br', 'LIST'];
 
     public function pick(?string $xml): Pick
     {
