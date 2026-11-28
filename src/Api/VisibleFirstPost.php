@@ -14,7 +14,8 @@ use Illuminate\Database\Eloquent\Relations\Relation;
  * scopes away) simply doesn't load, and DiscussionFields then sends no cover
  * and no excerpt for it.
  *
- * Only the columns the check needs are read, never the post's content.
+ * Only the id (the match key) and type (Flarum builds the post class from it)
+ * are read, never the post's content.
  */
 class VisibleFirstPost
 {
@@ -23,7 +24,7 @@ class VisibleFirstPost
     {
         $builder = $query instanceof Relation ? $query->getQuery() : $query;
 
-        $builder->select(['posts.id', 'posts.type', 'posts.discussion_id', 'posts.number'])
+        $builder->select(['posts.id', 'posts.type'])
             ->whereVisibleTo($context->getActor());
     }
 }

@@ -23,7 +23,9 @@ export default class MasonryPlacer {
 
   constructor(readonly list: HTMLElement) {
     this.resize = new ResizeObserver(() => this.schedule());
-    this.mutate = new MutationObserver(() => {
+    this.mutate = new MutationObserver((records) => {
+      // Cards Mithril removed are no longer watched; new ones are.
+      records.forEach((record) => record.removedNodes.forEach((node) => node instanceof Element && this.resize.unobserve(node)));
       this.observeItems();
       this.schedule();
     });
