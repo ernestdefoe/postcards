@@ -4,6 +4,7 @@ namespace ErnestDefoe\Postcards\Api;
 
 use ErnestDefoe\Postcards\Cover\CoverStore;
 use ErnestDefoe\Postcards\TagStyle;
+use ErnestDefoe\Postcards\TagStyles;
 use Flarum\Api\Context;
 use Flarum\Api\Schema;
 use Flarum\Tags\Tag;
@@ -21,11 +22,13 @@ use WeakMap;
 class TagFields
 {
     /** @var WeakMap<object, array<array-key, TagStyle>> */
-    private WeakMap $styles;
+    private WeakMap $memo;
 
-    public function __construct(private CoverStore $covers)
-    {
-        $this->styles = new WeakMap();
+    public function __construct(
+        private CoverStore $covers,
+        private TagStyles $styles,
+    ) {
+        $this->memo = new WeakMap();
     }
 
     public function __invoke(): array
@@ -50,7 +53,7 @@ class TagFields
             ->writable(fn (Tag $tag, Context $context) => $context->getActor()->isAdmin())
             ->rule('nullable', $nullable)
             ->rule('in:'.implode(',', $allowed))
-            ->save(fn (Tag $tag, ?string $value) => $this->store((int) $tag->id, $column, $value));
+            ->save(fn (Tag $tag, ?string $value) => $this->styles->set((int) $tag->id, $column, $value));
     }
 
     private function value(?TagStyle $style, string $column): ?string
@@ -60,22 +63,10 @@ class TagFields
         return is_string($value) ? $value : null;
     }
 
-    private function store(int $tagId, string $column, ?string $value): void
-    {
-        $style = TagStyle::query()->firstOrNew(['tag_id' => $tagId]);
-        $style->{$column} = $value ?? ($column === 'cover_mode' ? 'empty' : null);
-
-        if (! $style->isEmpty()) {
-            $style->save();
-        } elseif ($style->exists) {
-            $style->delete();
-        }
-    }
-
     private function style(Tag $tag, Context $context): ?TagStyle
     {
-        $this->styles[$context->request] ??= TagStyle::query()->get()->keyBy('tag_id')->all();
+        $this->memo[$context->request] ??= TagStyle::query()->get()->keyBy('tag_id')->all();
 
-        return $this->styles[$context->request][(int) $tag->id] ?? null;
+        return $this->memo[$context->request][(int) $tag->id] ?? null;
     }
 }

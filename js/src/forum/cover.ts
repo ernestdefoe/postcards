@@ -1,8 +1,6 @@
 import type Discussion from 'flarum/common/models/Discussion';
 import { config, cardOf, type CardData } from './config';
-import type Model from 'flarum/common/Model';
-
-export type TagModel = Model & { parent(): TagModel | false | null; color(): string; name(): string; position(): number | null };
+import type Tag from 'ext:flarum/tags/common/models/Tag';
 
 /** What the top of a card shows. `url` null means the tag-color panel. */
 export interface Cover {
@@ -10,16 +8,16 @@ export interface Cover {
   width: number | null;
   height: number | null;
   video: boolean;
-  tag: TagModel | null;
+  tag: Tag | null;
 }
 
 /**
  * The discussion's tags in the order covers are looked for: the most specific
  * primary tag first (a child before its parent), then secondary tags.
  */
-export function orderedTags(discussion: Discussion): TagModel[] {
-  const tags = ((discussion as unknown as { tags?: () => (TagModel | undefined)[] | false }).tags?.() || []).filter((tag): tag is TagModel => !!tag);
-  const rank = (tag: TagModel) => (tag.position() === null ? 2 : tag.parent() ? 0 : 1);
+export function orderedTags(discussion: Discussion): Tag[] {
+  const tags = ((discussion as unknown as { tags?: () => (Tag | undefined)[] | false }).tags?.() || []).filter((tag): tag is Tag => !!tag);
+  const rank = (tag: Tag) => (tag.position() === null ? 2 : tag.parent() ? 0 : 1);
 
   return tags
     .map((tag, index) => ({ tag, index }))
@@ -54,7 +52,7 @@ export function coverFor(discussion: Discussion): Cover {
 }
 
 /** ernestdefoe/tag-covers' banner, when that extension is enabled: it is already on the tag. */
-function tagCoversBanner(tags: TagModel[]): string | null {
+function tagCoversBanner(tags: Tag[]): string | null {
   if (!('ernestdefoe-tag-covers' in flarum.extensions)) return null;
 
   return tags.map((t) => t.attribute<string | null>('coverUrl')).find((url): url is string => !!url) ?? null;

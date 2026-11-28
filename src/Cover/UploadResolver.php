@@ -7,7 +7,7 @@ namespace ErnestDefoe\Postcards\Cover;
  * store only the uuid in the post; the URL is filled in at render time.
  *
  * Bound to the fof/upload implementation only while that extension is enabled
- * (extend.php); otherwise nothing resolves and the card has no cover.
+ * (extend.php); otherwise CardWriter gets none and such a picture is no cover.
  */
 interface UploadResolver
 {

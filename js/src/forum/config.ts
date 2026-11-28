@@ -1,6 +1,6 @@
 import app from 'flarum/forum/app';
 import type Discussion from 'flarum/common/models/Discussion';
-import type Model from 'flarum/common/Model';
+import type Tag from 'ext:flarum/tags/common/models/Tag';
 import type { DiscussionListParams } from 'flarum/forum/states/DiscussionListState';
 
 export type Layout = 'grid' | 'masonry' | 'wide';
@@ -92,16 +92,14 @@ export function setViewPreference(value: 'cards' | 'list'): void {
   }
 }
 
-type TagLike = Model & { slug(): string; parent(): TagLike | false | null; color(): string; name(): string; position(): number | null };
-
-export function findTag(slug: string): TagLike | null {
-  const all = app.store.all<TagLike>('tags');
+export function findTag(slug: string): Tag | null {
+  const all = app.store.all<Tag>('tags');
   return all.find((tag) => tag.slug().localeCompare(slug, undefined, { sensitivity: 'base' }) === 0) ?? null;
 }
 
 /** A tag's own setting, or its parent's when it says nothing. */
-function tagSetting(tag: TagLike | null, name: 'postcardsCards' | 'postcardsLayout'): string | null {
-  for (let current: TagLike | null | false = tag; current; current = current.parent()) {
+function tagSetting(tag: Tag | null, name: 'postcardsCards' | 'postcardsLayout'): string | null {
+  for (let current: Tag | null | false = tag; current; current = current.parent()) {
     const value = current.attribute<string | null>(name);
     if (value) return value;
   }

@@ -39,6 +39,14 @@ class CoverPickerTest extends TestCase
     }
 
     #[Test]
+    public function only_known_text_reaches_the_excerpt(): void
+    {
+        $pick = $this->picker->pick('<r><p>Visible <STRONG>bold</STRONG> <URL url="https://x.test">link</URL></p><REPLY2SEE>reply to read this</REPLY2SEE><QUOTE>someone else</QUOTE><CODE>rm -rf</CODE><p>end</p></r>');
+
+        $this->assertSame('Visible bold link end', $pick->excerpt);
+    }
+
+    #[Test]
     public function a_youtube_video_gets_its_thumbnail_without_any_request(): void
     {
         $pick = $this->picker->pick('<r>Watch <YOUTUBE id="dQw4w9WgXcQ" url="https://youtu.be/dQw4w9WgXcQ">https://youtu.be/dQw4w9WgXcQ</YOUTUBE></r>');

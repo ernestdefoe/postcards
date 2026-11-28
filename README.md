@@ -51,6 +51,8 @@ On a big board, you can also run:
 php flarum postcards:rebuild
 ```
 
+The view counter forgets who viewed what after an hour, with a scheduled task. Make sure [Flarum's scheduler](https://docs.flarum.org/2.x/console#schedulerun) runs (a cron entry for `php flarum schedule:run`).
+
 ## Support
 
 Questions and bug reports: [ernestdefoe.online](https://ernestdefoe.online).

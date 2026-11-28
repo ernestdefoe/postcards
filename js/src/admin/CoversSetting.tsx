@@ -3,11 +3,10 @@ import Component from 'flarum/common/Component';
 import Button from 'flarum/common/components/Button';
 import Select from 'flarum/common/components/Select';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
-import type Model from 'flarum/common/Model';
+import type Tag from 'ext:flarum/tags/common/models/Tag';
 import type Mithril from 'mithril';
 import { coverRequest, pickImage } from './request';
 
-type Tag = Model & { name(): string; color(): string; position(): number | null; parent(): Tag | false | null };
 type Config = { defaultCover: string | null } & Record<string, unknown>;
 
 const t = (key: string, params = {}) => app.translator.trans(`ernestdefoe-postcards.admin.covers.${key}`, params, true) as unknown as string;

@@ -3,6 +3,7 @@
 namespace ErnestDefoe\Postcards\Cover;
 
 use ErnestDefoe\Postcards\TagStyle;
+use ErnestDefoe\Postcards\TagStyles;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Settings\SettingsRepositoryInterface;
@@ -46,6 +47,7 @@ class CoverStore
         private SettingsRepositoryInterface $settings,
         private Cache $cache,
         private TranslatorInterface $translator,
+        private TagStyles $styles,
     ) {
     }
 
@@ -112,14 +114,7 @@ class CoverStore
             return;
         }
 
-        $style = TagStyle::query()->firstOrNew(['tag_id' => $tagId]);
-        $style->cover_path = $name;
-
-        if (! $style->isEmpty()) {
-            $style->save();
-        } elseif ($style->exists) {
-            $style->delete();
-        }
+        $this->styles->set($tagId, 'cover_path', $name);
     }
 
     private function deleteFile(?string $path): void

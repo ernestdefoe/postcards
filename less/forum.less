@@ -87,7 +87,8 @@ html:not(#x-hi) {
     padding: 0;
     border-radius: 10px;
     background: none;
-    border: 0;
+    // !important: Bespoke's script sets each row's tag-colored border inline.
+    border: 0 !important;
     box-shadow: none;
     transform: none;
     overflow: visible;

@@ -22,8 +22,19 @@ class CoverPicker
 {
     public const EXCERPT_MAX = 300;
 
-    /** Never part of the excerpt: formatting marks, code blocks, media and their alt text. */
-    private const NOT_TEXT = ['s', 'e', 'i', 'CODE', 'IMG', 'UPL-IMAGE-PREVIEW', 'UPL-IMAGE', 'UPL-TEXT-PREVIEW', 'YOUTUBE', 'VIMEO', 'SCRIBEVIDEO'];
+    /**
+     * 🚨 The excerpt keeps text ONLY from these: the root, paragraphs, inline
+     * formatting, links, headings, lists and mentions. Anything else (code,
+     * media and their alt text, quotes, tables, and above all another
+     * extension's hidden-content tags such as "reply to see") is dropped with
+     * everything inside it. An allow-list, so a tag nobody has seen yet can't
+     * leak what it hides.
+     */
+    private const TEXT = [
+        'r', 't', 'p', 'P', 'br', 'BR', 'B', 'I', 'U', 'S', 'STRONG', 'EM', 'DEL', 'INS', 'SUB', 'SUP', 'MARK', 'SPAN', 'C',
+        'URL', 'EMAIL', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'LIST', 'LI', 'COLOR', 'SIZE', 'CENTER', 'ALIGN', 'LEFT', 'RIGHT',
+        'JUSTIFY', 'USERMENTION', 'POSTMENTION', 'GROUPMENTION', 'TAGMENTION', 'EMOJI', 'EMOTE',
+    ];
 
     /** Elements whose text should not run into the next block's. */
     private const BLOCKS = ['P', 'p', 'LI', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'BR', 'br', 'QUOTE', 'BLOCKQUOTE', 'DIV', 'TR', 'TD', 'TH', 'LIST', 'HR'];
@@ -120,7 +131,7 @@ class CoverPicker
 
     private function excerpt(DOMDocument $doc): ?string
     {
-        $this->remove($doc, fn (DOMElement $el) => in_array($el->nodeName, self::NOT_TEXT, true));
+        $this->remove($doc, fn (DOMElement $el) => ! in_array($el->nodeName, self::TEXT, true));
 
         foreach (iterator_to_array($doc->getElementsByTagName('*')) as $el) {
             if (in_array($el->nodeName, self::BLOCKS, true)) {

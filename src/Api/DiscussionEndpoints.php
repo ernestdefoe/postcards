@@ -42,7 +42,9 @@ class DiscussionEndpoints
                 ->authenticated()
                 ->admin()
                 ->action(function () {
-                    // Only FoF or michaelbelgium Discussion Views add this column.
+                    // Only FoF or michaelbelgium Discussion Views add this column. Checked
+                    // here, once per admin click, not decided at boot: the import is meant
+                    // for after that extension is disabled, while its column is still there.
                     if (! $this->db->getSchemaBuilder()->hasColumn('discussions', 'view_count')) {
                         throw new ValidationException(['views' => $this->translator->trans('ernestdefoe-postcards.api.no_views_to_import')]);
                     }

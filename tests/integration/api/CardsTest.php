@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace ErnestDefoe\Postcards\Tests\integration\api;
 
 use ErnestDefoe\Postcards\Card;
+use ErnestDefoe\Postcards\Extend\FirstBuild;
 use ErnestDefoe\Postcards\Job\RebuildCards;
 use ErnestDefoe\Postcards\Tests\integration\PostcardsTestCase;
 use Flarum\Discussion\Discussion;
+use Flarum\Extension\ExtensionManager;
 use PHPUnit\Framework\Attributes\Test;
 
 class CardsTest extends PostcardsTestCase
@@ -70,6 +72,20 @@ class CardsTest extends PostcardsTestCase
 
         $this->assertSame(['image', 7], [Card::query()->find($a)->kind, Card::query()->find($a)->view_count]);
         $this->assertSame('Text', Card::query()->find($b)->excerpt);
+    }
+
+    #[Test]
+    public function enabling_the_extension_builds_every_card(): void
+    {
+        $a = $this->start(2, 'One', '![a](https://example.com/a.jpg)');
+        Card::query()->delete();
+
+        // What core calls right after running the migrations on enable.
+        $container = $this->app()->getContainer();
+        $extension = $container->make(ExtensionManager::class)->getExtension('ernestdefoe-postcards');
+        (new FirstBuild())->onEnable($container, $extension);
+
+        $this->assertSame('https://example.com/a.jpg', Card::query()->find($a)?->url);
     }
 
     #[Test]

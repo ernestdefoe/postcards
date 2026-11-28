@@ -11,9 +11,9 @@
 use ErnestDefoe\Postcards\Api;
 use ErnestDefoe\Postcards\Card;
 use ErnestDefoe\Postcards\Console;
+use ErnestDefoe\Postcards\Extend\FirstBuild;
 use ErnestDefoe\Postcards\Integration;
 use ErnestDefoe\Postcards\Listener;
-use ErnestDefoe\Postcards\PostcardsServiceProvider;
 use ErnestDefoe\Postcards\Views;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\DiscussionResource;
@@ -67,12 +67,11 @@ return [
     (new Extend\User())
         ->registerPreference('postcardsView', fn ($value) => in_array($value, ['cards', 'list'], true) ? $value : null),
 
-    (new Extend\ServiceProvider())
-        ->register(PostcardsServiceProvider::class),
-
     (new Extend\Event())
-        ->subscribe(Listener\RefreshCard::class)
-        ->listen(Flarum\Extension\Event\Enabled::class, Listener\QueueFirstBuild::class),
+        ->subscribe(Listener\RefreshCard::class),
+
+    // Existing discussions get their covers when Postcards is enabled.
+    new FirstBuild(),
 
     (new Extend\Console())
         ->command(Console\RebuildCommand::class),

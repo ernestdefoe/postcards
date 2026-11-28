@@ -22,7 +22,8 @@ class CardWriter
 
     public function __construct(
         private CoverPicker $picker,
-        private UploadResolver $uploads,
+        // Bound only while fof/upload is enabled (Integration\FofUploadsProvider).
+        private ?UploadResolver $uploads = null,
     ) {
     }
 
@@ -42,7 +43,7 @@ class CardWriter
         }
 
         $uuids = array_values(array_filter(array_map(fn (Pick $pick) => $pick->uuid, $picks)));
-        $files = $uuids ? $this->uploads->resolveMany($uuids) : [];
+        $files = $uuids && $this->uploads ? $this->uploads->resolveMany($uuids) : [];
         $now = Carbon::now();
         $rows = [];
 

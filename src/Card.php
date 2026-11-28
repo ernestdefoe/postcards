@@ -20,8 +20,6 @@ use Flarum\Database\AbstractModel;
  */
 class Card extends AbstractModel
 {
-    public const KINDS = ['image', 'video', 'none'];
-
     protected $table = 'postcards_cards';
 
     protected $primaryKey = 'discussion_id';

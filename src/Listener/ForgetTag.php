@@ -19,6 +19,7 @@ class ForgetTag
 
     public function handle(Deleting $event): void
     {
+        // Removing the cover deletes its file; the rest of the row goes with it.
         $this->covers->remove((int) $event->tag->id);
         TagStyle::query()->whereKey($event->tag->id)->delete();
     }
