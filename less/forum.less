@@ -1,7 +1,7 @@
 // Postcards: the discussion list as cards.
 //
 // Everything is scoped to `.Postcards` (the list) and `.Postcard` (one card),
-// so a list Postcards stands down on keeps core's look untouched. Colours come
+// so a list Postcards stands down on keeps core's look untouched. Colors come
 // only from Flarum's CSS properties, so themes and dark mode carry over; link
 // rules are prefixed with `html:not(#x-hi)` to beat themes that recolor
 // every link (Bespoke's `:root:not([data-theme^="dark"]) a:not(.Button)`).
@@ -21,17 +21,6 @@
     --postcard-cols: 4;
   }
 
-  .DiscussionList-discussions {
-    display: grid;
-    gap: var(--postcard-gap);
-    grid-template-columns: repeat(var(--postcard-cols), minmax(0, 1fr));
-
-    > li {
-      display: flex;
-      min-width: 0;
-    }
-  }
-
   .DiscussionList-loadMore {
     margin-top: var(--postcard-gap);
   }
@@ -44,48 +33,74 @@
   --postcard-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
-// Masonry: CSS columns, no script. Each card keeps its picture's own shape.
-.Postcards--masonry .DiscussionList-discussions {
-  display: block;
-  columns: var(--postcard-cols);
-  column-gap: var(--postcard-gap);
+// List and item layout. 🚨 Prefixed with `html:not(#x-hi)`: themes style the
+// list and its rows as cards of their own (Bespoke's feed and grid modes add
+// padding, borders, shadows and their own grid), and those rules must lose.
+html:not(#x-hi) {
+  .Postcards .DiscussionList-discussions {
+    display: grid;
+    gap: var(--postcard-gap);
+    grid-template-columns: repeat(var(--postcard-cols), minmax(0, 1fr));
 
-  > li {
-    break-inside: avoid;
-    margin-bottom: var(--postcard-gap);
+    > li {
+      display: flex;
+      min-width: 0;
+    }
   }
-}
 
-.Postcards--wide .DiscussionList-discussions {
-  grid-template-columns: minmax(0, 1fr);
-}
+  // Masonry: CSS columns, no script. Each card keeps its picture's own shape.
+  .Postcards--masonry .DiscussionList-discussions {
+    display: block;
+    columns: var(--postcard-cols);
+    column-gap: var(--postcard-gap);
 
-// The lead card spans the whole list.
-.Postcards .DiscussionList-discussions > li.Postcard-featured {
-  grid-column: ~'1 / -1';
-  column-span: all;
-
-  .Postcard-cover {
-    aspect-ratio: 21 / 9 !important;
+    > li {
+      break-inside: avoid;
+      margin-bottom: var(--postcard-gap);
+    }
   }
-  .Postcard-title {
-    font-size: 20px;
+
+  .Postcards--wide .DiscussionList-discussions {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
 
-// Core's DiscussionListItem stays the wrapper (swipe actions, the controls
-// menu); only its row spacing and hover background are taken off.
-.Postcards .DiscussionListItem.Postcard-item {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border-radius: 10px;
-  background: none;
+  // The lead card spans the whole list.
+  .Postcards .DiscussionList-discussions > li.Postcard-featured {
+    grid-column: ~'1 / -1';
+    column-span: all;
 
-  &:hover {
+    .Postcard-cover {
+      aspect-ratio: 21 / 9 !important;
+    }
+    .Postcard-title {
+      font-size: 20px;
+    }
+  }
+
+  // Core's DiscussionListItem stays the wrapper (swipe actions, the controls
+  // menu); only its row spacing and hover background are taken off.
+  .Postcards .DiscussionListItem.Postcard-item {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 10px;
     background: none;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    overflow: visible;
+
+    &:hover {
+      background: none;
+      box-shadow: none;
+      transform: none;
+    }
+    // A theme's own unread marker or accent edge would sit on the card's corner.
+    &::after {
+      display: none;
+    }
   }
 }
 
@@ -521,7 +536,7 @@ html:not(#x-hi) .Postcard .Postcard-link {
   .Postcards .Postcard-cover {
     aspect-ratio: 2 / 1 !important;
   }
-  .Postcards .DiscussionList-discussions > li.Postcard-featured .Postcard-cover {
+  html:not(#x-hi) .Postcards .DiscussionList-discussions > li.Postcard-featured .Postcard-cover {
     aspect-ratio: 2 / 1 !important;
   }
   .Postcard-author {

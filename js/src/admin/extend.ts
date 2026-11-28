@@ -6,7 +6,7 @@ import ToolsSetting from './ToolsSetting';
 const t = (key: string) => app.translator.trans(`ernestdefoe-postcards.admin.settings.${key}`, {}, true) as unknown as string;
 const key = (name: string) => `ernestdefoe-postcards.${name}`;
 const options = (prefix: string, values: string[]) =>
-  Object.fromEntries(values.map((value) => [value, t(`${prefix}_options.${value.replace(':', '_')}`)]));
+  Object.fromEntries(values.map((value) => [value, t(`${prefix}_options.${value.replace(':', '_by_')}`)]));
 const check = (name: string) => ({ setting: key(name), type: 'boolean', label: t(name) });
 
 /*
