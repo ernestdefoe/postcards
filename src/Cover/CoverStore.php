@@ -2,7 +2,6 @@
 
 namespace ErnestDefoe\Postcards\Cover;
 
-use ErnestDefoe\Postcards\TagStyle;
 use ErnestDefoe\Postcards\TagStyles;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
@@ -101,7 +100,7 @@ class CoverStore
     {
         $path = $tagId === null
             ? $this->settings->get(self::DEFAULT_KEY)
-            : TagStyle::query()->whereKey($tagId)->value('cover_path');
+            : ($this->styles->all()[$tagId]['cover_path'] ?? null);
 
         return is_string($path) && $path !== '' ? $path : null;
     }

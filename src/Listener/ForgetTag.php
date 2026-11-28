@@ -3,7 +3,7 @@
 namespace ErnestDefoe\Postcards\Listener;
 
 use ErnestDefoe\Postcards\Cover\CoverStore;
-use ErnestDefoe\Postcards\TagStyle;
+use ErnestDefoe\Postcards\TagStyles;
 use Flarum\Tags\Event\Deleting;
 
 /**
@@ -13,14 +13,16 @@ use Flarum\Tags\Event\Deleting;
  */
 class ForgetTag
 {
-    public function __construct(private CoverStore $covers)
-    {
+    public function __construct(
+        private CoverStore $covers,
+        private TagStyles $styles,
+    ) {
     }
 
     public function handle(Deleting $event): void
     {
         // Removing the cover deletes its file; the rest of the row goes with it.
         $this->covers->remove((int) $event->tag->id);
-        TagStyle::query()->whereKey($event->tag->id)->delete();
+        $this->styles->forget((int) $event->tag->id);
     }
 }
