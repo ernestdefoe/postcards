@@ -26,6 +26,16 @@ export default [
       100
     )
     .setting(
+      () => ({
+        setting: key('masonry_order'),
+        type: 'select',
+        label: t('masonry_order'),
+        help: t('masonry_order_help'),
+        options: options('masonry_order', ['across', 'down']),
+      }),
+      97
+    )
+    .setting(
       () => ({ setting: key('columns'), type: 'select', label: t('columns'), help: t('columns_help'), options: { 2: '2', 3: '3', 4: '4' } }),
       95
     )

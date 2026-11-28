@@ -20,6 +20,7 @@ use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Discussion\Discussion;
 use Flarum\Extend;
+use Flarum\Post\Post;
 use Illuminate\Console\Scheduling\Event;
 
 return [
@@ -35,6 +36,7 @@ return [
 
     (new Extend\Settings())
         ->default('ernestdefoe-postcards.layout', 'masonry')
+        ->default('ernestdefoe-postcards.masonry_order', 'across')
         ->default('ernestdefoe-postcards.columns', '3')
         ->default('ernestdefoe-postcards.ratio', '16:9')
         ->default('ernestdefoe-postcards.excerpt', '140')
@@ -51,13 +53,17 @@ return [
         ->default('ernestdefoe-postcards.foot_last', '1'),
 
     (new Extend\Model(Discussion::class))
-        ->hasOne('postcardsCard', Card::class, 'discussion_id'),
+        ->hasOne('postcardsCard', Card::class, 'discussion_id')
+        ->belongsTo('postcardsFirstPost', Post::class, 'first_post_id'),
 
-    // The list eager-loads every card in one query; nothing else loads them.
+    // The list eager-loads every card in one query, and every first post the
+    // viewer may see in another (the privacy gate); nothing else loads them.
     (new Extend\ApiResource(DiscussionResource::class))
         ->fields(Api\DiscussionFields::class)
         ->endpoints(Api\DiscussionEndpoints::class)
-        ->endpoint(Endpoint\Index::class, fn (Endpoint\Index $endpoint) => $endpoint->eagerLoad('postcardsCard')),
+        ->endpoint(Endpoint\Index::class, fn (Endpoint\Index $endpoint) => $endpoint
+            ->eagerLoad('postcardsCard')
+            ->eagerLoadWhere('postcardsFirstPost', new Api\VisibleFirstPost())),
 
     (new Extend\ApiResource(ForumResource::class))
         ->fields(Api\ForumFields::class)

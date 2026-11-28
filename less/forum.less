@@ -60,6 +60,24 @@ html:not(#x-hi) {
     }
   }
 
+  // Masonry placed by script (masonry.ts): each card absolutely positioned in
+  // the shortest column. Until the script runs, the CSS columns above apply.
+  .Postcards--masonry .DiscussionList-discussions[data-postcards-placed] {
+    position: relative;
+    columns: auto;
+
+    > li {
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin: 0;
+      width: ~'calc((100% - (var(--postcard-cols) - 1) * var(--postcard-gap)) / var(--postcard-cols))';
+    }
+    > li.Postcard-featured {
+      width: 100%;
+    }
+  }
+
   .Postcards--wide .DiscussionList-discussions {
     grid-template-columns: minmax(0, 1fr);
   }

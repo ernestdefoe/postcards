@@ -8,6 +8,7 @@ export type Layout = 'grid' | 'masonry' | 'wide';
 /** The forum's settings, as Api\ForumFields sends them. */
 export interface PostcardsConfig {
   layout: Layout;
+  masonry_order: 'across' | 'down';
   columns: number;
   ratio: string;
   excerpt: number;

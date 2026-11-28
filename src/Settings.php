@@ -15,6 +15,7 @@ final class Settings
     /** key => how the forum gets it: string, int or bool ('1' / '0' stored). */
     public const KEYS = [
         'layout' => 'string',
+        'masonry_order' => 'string',
         'columns' => 'int',
         'ratio' => 'string',
         'excerpt' => 'int',

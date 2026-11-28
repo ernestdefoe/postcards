@@ -18,6 +18,11 @@ ernestdefoe-postcards:
         masonry: Masonry
         grid: Grid
         wide: Wide
+      masonry_order: Masonry reading order
+      masonry_order_help: "Across places each card in the shortest column, in list order, so the newest discussions read left to right. Down is pure CSS: the list reads down each column. Down is also what members see before the page's script has run."
+      masonry_order_options:
+        across: Across (left to right)
+        down: Down each column
       columns: Columns on wide screens
       columns_help: Tablets show at most two, and phones one.
       ratio: Picture shape (Grid and Wide)

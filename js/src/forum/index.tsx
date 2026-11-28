@@ -10,6 +10,7 @@ import type ItemList from 'flarum/common/utils/ItemList';
 import type Mithril from 'mithril';
 import type Discussion from 'flarum/common/models/Discussion';
 import cardView from './card';
+import MasonryPlacer from './masonry';
 import { config, layoutFor, setViewPreference, siteLayoutFor, viewPreference } from './config';
 
 export { default as extend } from './extend';
@@ -31,6 +32,20 @@ app.initializers.add('ernestdefoe-postcards', () => {
     vdom.attrs.className = classList(vdom.attrs.className, 'Postcards', `Postcards--${layout}`, `Postcards--cols-${cfg.columns}`);
     vdom.attrs.style = { '--postcard-ratio': cfg.ratio.replace(':', ' / ') };
     markFeatured(vdom, state.getPages()[0]?.items ?? [], cfg.featured);
+  });
+
+  // Masonry that reads across: placed by script once the list is on the page,
+  // and taken down again when the list stops being masonry (the member's
+  // toggle) or goes away.
+  extend(DiscussionList.prototype, 'oncreate', function (this: DiscussionList) {
+    syncPlacer(this);
+  });
+  extend(DiscussionList.prototype, 'onupdate', function (this: DiscussionList) {
+    syncPlacer(this);
+  });
+  extend(DiscussionList.prototype, 'onremove', function (this: DiscussionList) {
+    placers.get(this)?.destroy();
+    placers.delete(this);
   });
 
   // A card must be redrawn when the member switches view or the layout changes,
@@ -81,6 +96,22 @@ app.initializers.add('ernestdefoe-postcards', () => {
     );
   });
 });
+
+const placers = new WeakMap<DiscussionList, MasonryPlacer>();
+
+function syncPlacer(list: DiscussionList) {
+  const element = list.element as HTMLElement | undefined;
+  const ul = element?.querySelector<HTMLElement>('.DiscussionList-discussions') ?? null;
+  const wanted = !!ul && !!element?.classList.contains('Postcards--masonry') && config()?.masonry_order !== 'down';
+  const current = placers.get(list);
+
+  if (current && (!wanted || current.list !== ul)) {
+    current.destroy();
+    placers.delete(list);
+  }
+
+  if (ul && wanted && !placers.has(list)) placers.set(list, new MasonryPlacer(ul));
+}
 
 /**
  * The lead card: the first discussion, or the first sticky one, spans the
