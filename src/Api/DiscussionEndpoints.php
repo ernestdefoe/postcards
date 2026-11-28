@@ -1,0 +1,56 @@
+<?php
+
+namespace ErnestDefoe\Postcards\Api;
+
+use ErnestDefoe\Postcards\Job\ImportViews;
+use ErnestDefoe\Postcards\Job\RebuildCards;
+use Flarum\Api\Endpoint;
+use Flarum\Foundation\ValidationException;
+use Flarum\Locale\TranslatorInterface;
+use Illuminate\Contracts\Queue\Queue;
+use Illuminate\Database\ConnectionInterface;
+
+/**
+ * The admin page's two tools, as actions on the discussions resource:
+ * POST /api/discussions/postcards-rebuild and /postcards-import-views. Both
+ * only queue a job; the work happens 200–500 discussions at a time.
+ */
+class DiscussionEndpoints
+{
+    public function __construct(
+        private Queue $queue,
+        private ConnectionInterface $db,
+        private TranslatorInterface $translator,
+    ) {
+    }
+
+    public function __invoke(): array
+    {
+        return [
+            Endpoint\Endpoint::make('postcards.rebuild')
+                ->route('POST', '/postcards-rebuild')
+                ->authenticated()
+                ->admin()
+                ->action(function () {
+                    $this->queue->push(new RebuildCards());
+
+                    return ['meta' => ['queued' => true]];
+                }),
+
+            Endpoint\Endpoint::make('postcards.importViews')
+                ->route('POST', '/postcards-import-views')
+                ->authenticated()
+                ->admin()
+                ->action(function () {
+                    // Only FoF or michaelbelgium Discussion Views add this column.
+                    if (! $this->db->getSchemaBuilder()->hasColumn('discussions', 'view_count')) {
+                        throw new ValidationException(['views' => $this->translator->trans('ernestdefoe-postcards.api.no_views_to_import')]);
+                    }
+
+                    $this->queue->push(new ImportViews());
+
+                    return ['meta' => ['queued' => true]];
+                }),
+        ];
+    }
+}
