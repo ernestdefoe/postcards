@@ -4,6 +4,8 @@ The discussion list as cards. Each discussion's first picture or video is on the
 
 **Free, MIT, for Flarum 2.**
 
+![The discussion list as masonry cards](screenshots/masonry.png)
+
 ## What it does
 
 - **Three layouts:**
