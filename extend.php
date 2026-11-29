@@ -88,6 +88,17 @@ return [
             (new Extend\ServiceProvider())->register(Integration\FofUploadsProvider::class),
         ]),
 
+    // Marquee: a discussion linked to a movie, show, game, book or album shows
+    // that title's art (cover.ts); this sends the title's wide backdrop.
+    (new Extend\Conditional())
+        ->whenExtensionEnabled('ernestdefoe-marquee', fn () => [
+            // Load the title Marquee includes before the fields are read, rather
+            // than while serializing: the same one query, in time for the field.
+            (new Extend\ApiResource(DiscussionResource::class))
+                ->fields(Integration\MarqueeFields::class)
+                ->endpoint(Endpoint\Index::class, fn (Endpoint\Index $endpoint) => $endpoint->eagerLoadWhenIncluded(['marqueeMedia' => ['marqueeMedia']])),
+        ]),
+
     (new Extend\Conditional())
         ->whenExtensionEnabled('flarum-tags', fn () => [
             (new Extend\ApiResource(Flarum\Tags\Api\Resource\TagResource::class))

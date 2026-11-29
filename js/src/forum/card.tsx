@@ -35,7 +35,7 @@ export default function cardView(item: DiscussionListItem, layout: Layout): Mith
 
   return (
     <div className="Postcard Slidable-content">
-      {coverView(item, coverFor(discussion), layout)}
+      {coverView(item, coverFor(discussion, layout), layout)}
       <div className="Postcard-body">
         {authorView(discussion, cfg)}
         <h2 className="Postcard-title">
@@ -57,8 +57,8 @@ function coverView(item: DiscussionListItem, cover: Cover, layout: Layout): Mith
 
   if (cover.tag) style['--postcard-tag'] = cover.tag.color() || '';
   if (layout === 'masonry' && cover.url && cover.width && cover.height) {
-    // The picture's own shape, but never taller than 3:4 or wider than 5:2.
-    style['aspect-ratio'] = String(Math.min(2.5, Math.max(0.75, cover.width / cover.height)));
+    // The picture's own shape, but never taller than 2:3 or wider than 5:2.
+    style['aspect-ratio'] = String(Math.min(2.5, Math.max(2 / 3, cover.width / cover.height)));
   }
 
   return (
@@ -116,14 +116,14 @@ function lightText(hex: string | null | undefined): boolean {
 
 /**
  * A picture stored without its size: the cover waits at 4:3, then takes the
- * picture's own shape (within 3:4 and 5:2) once it has loaded.
+ * picture's own shape (within 2:3 and 5:2) once it has loaded.
  */
 function sizeFromImage(event: Event & { redraw?: boolean }) {
   const img = event.currentTarget as HTMLImageElement;
 
   event.redraw = false;
   if (img.naturalWidth && img.naturalHeight && img.parentElement) {
-    img.parentElement.style.setProperty('--postcard-natural', String(Math.min(2.5, Math.max(0.75, img.naturalWidth / img.naturalHeight))));
+    img.parentElement.style.setProperty('--postcard-natural', String(Math.min(2.5, Math.max(2 / 3, img.naturalWidth / img.naturalHeight))));
   }
 }
 

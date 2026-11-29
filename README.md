@@ -16,6 +16,7 @@ The discussion list as cards. Each discussion's first picture or video is on the
 - **The cover is the first picture or video** of the first post:
   - a picture in the post, or one uploaded with fof/upload;
   - a YouTube video shows its thumbnail and a play badge. Nothing is fetched to make it.
+  - a discussion linked to a movie, show, game, book or album with [Marquee](https://github.com/ernestdefoe/marquee) shows that title's poster (or its wide backdrop on phones, Grid and Wide), ahead of a picture in the post.
   - A picture inside a spoiler is never used, and neither is spoiler text in the excerpt.
 - **Tag covers:** upload a cover for any tag. Choose whether it's used only when a discussion has no picture or video of its own, or always, instead of the post's.
   - There's also a forum-wide default cover.
