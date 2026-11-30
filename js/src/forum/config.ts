@@ -1,4 +1,5 @@
 import app from 'flarum/forum/app';
+import IndexPage from 'flarum/forum/components/IndexPage';
 import type Discussion from 'flarum/common/models/Discussion';
 import type Tag from 'ext:flarum/tags/common/models/Tag';
 import type { DiscussionListParams } from 'flarum/forum/states/DiscussionListState';
@@ -108,11 +109,23 @@ function tagSetting(tag: Tag | null, name: 'postcardsCards' | 'postcardsLayout')
   return null;
 }
 
+/**
+ * Cards belong to the forum's own discussion list: the index (All
+ * Discussions, tag pages, Following, search results) and a member's
+ * Discussions tab. Every other list keeps Flarum's plain rows, above all the
+ * pane that slides out beside an open discussion, which shares the index's
+ * list state and would otherwise inherit its cards (Forogramero, Discuss
+ * d/40540/7). The Discussions tab is a lazy page, so it is matched by path.
+ */
+function onCardsPage(): boolean {
+  return app.current.matches(IndexPage) || app.current.matches('flarum/forum/components/DiscussionsUserPage');
+}
+
 /** Whether this list is cards at all, before the member's own choice. */
 export function siteLayoutFor(params: DiscussionListParams & { tags?: string; onFollowing?: boolean }): Layout | null {
   const cfg = config();
 
-  if (!cfg || themeOwnsList()) return null;
+  if (!cfg || themeOwnsList() || !onCardsPage()) return null;
 
   let on: boolean;
 
