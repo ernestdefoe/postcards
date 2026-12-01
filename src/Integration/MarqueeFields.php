@@ -2,7 +2,7 @@
 
 namespace ErnestDefoe\Postcards\Integration;
 
-use Ernestdefoe\Marquee\Backdrops;
+use ErnestDefoe\Marquee\Backdrops;
 use Flarum\Api\Schema;
 use Flarum\Discussion\Discussion;
 

@@ -34,6 +34,9 @@
         "flarum/core": "^2.0",
         "intervention/image": "^3.0"
     },
+    "conflict": {
+        "ernestdefoe/marquee": "<1.26.4"
+    },
     "suggest": {
         "flarum/tags": "Cards per tag, tag colours on cards without a picture, and an uploaded cover image per tag.",
         "fof/upload": "Pictures uploaded with fof/upload become covers.",
