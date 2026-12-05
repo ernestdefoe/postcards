@@ -1,4 +1,5 @@
 import app from 'flarum/forum/app';
+import type Component from 'flarum/common/Component';
 import Link from 'flarum/common/components/Link';
 import Avatar from 'flarum/common/components/Avatar';
 import Icon from 'flarum/common/components/Icon';
@@ -218,10 +219,13 @@ function footView(item: DiscussionListItem, cfg: PostcardsConfig): Mithril.Child
  * enabled and has participants for this discussion. It takes the place of
  * "who replied last" (the strip already shows everyone who posted).
  */
-function participantStrip(discussion: Discussion): any {
+type ParticipantStrip = typeof Component & { shouldShow?(discussion: Discussion): boolean };
+
+function participantStrip(discussion: Discussion): ParticipantStrip | null {
   if (!('ernestdefoe-discussion-participants' in flarum.extensions)) return null;
 
-  const Strip = flarum.reg.get('ernestdefoe-discussion-participants', 'forum/components/ParticipantStrip') as any;
+  // The registry returns the module's default export: the component itself.
+  const Strip = flarum.reg.get('ernestdefoe-discussion-participants', 'forum/components/ParticipantStrip') as ParticipantStrip | undefined;
 
   return Strip?.shouldShow?.(discussion) ? Strip : null;
 }
