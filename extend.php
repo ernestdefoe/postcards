@@ -40,7 +40,10 @@ return [
         ->default('ernestdefoe-postcards.columns', '3')
         ->default('ernestdefoe-postcards.ratio', '16:9')
         ->default('ernestdefoe-postcards.excerpt', '140')
+        ->default('ernestdefoe-postcards.excerpt_on', 'all')
         ->default('ernestdefoe-postcards.avatar', '1')
+        ->default('ernestdefoe-postcards.avatar_link', '0')
+        ->default('ernestdefoe-postcards.show_started', '1')
         ->default('ernestdefoe-postcards.featured', 'off')
         ->default('ernestdefoe-postcards.show_index', '1')
         ->default('ernestdefoe-postcards.show_tags', '1')
@@ -48,6 +51,7 @@ return [
         ->default('ernestdefoe-postcards.show_search', '0')
         ->default('ernestdefoe-postcards.show_user', '0')
         ->default('ernestdefoe-postcards.toggle', '1')
+        ->default('ernestdefoe-postcards.toggle_default', 'cards')
         ->default('ernestdefoe-postcards.foot_replies', '1')
         ->default('ernestdefoe-postcards.foot_views', '1')
         ->default('ernestdefoe-postcards.foot_last', '1'),

@@ -52,6 +52,16 @@ export default [
     .setting(() => ({ setting: key('excerpt'), type: 'number', label: t('excerpt'), help: t('excerpt_help'), min: 0, max: 300 }), 85)
     .setting(
       () => ({
+        setting: key('excerpt_on'),
+        type: 'select',
+        label: t('excerpt_on'),
+        help: t('excerpt_on_help'),
+        options: options('excerpt_on', ['all', 'sticky']),
+      }),
+      84
+    )
+    .setting(
+      () => ({
         setting: key('featured'),
         type: 'select',
         label: t('featured'),
@@ -61,12 +71,24 @@ export default [
       80
     )
     .setting(() => check('avatar'), 75)
+    .setting(() => ({ ...check('avatar_link'), help: t('avatar_link_help') }), 74)
+    .setting(() => check('show_started'), 73)
     .setting(() => ({ ...check('show_index'), help: t('show_help') }), 70)
     .setting(() => check('show_tags'), 69)
     .setting(() => check('show_following'), 68)
     .setting(() => check('show_search'), 67)
     .setting(() => check('show_user'), 66)
     .setting(() => ({ ...check('toggle'), help: t('toggle_help') }), 60)
+    .setting(
+      () => ({
+        setting: key('toggle_default'),
+        type: 'select',
+        label: t('toggle_default'),
+        help: t('toggle_default_help'),
+        options: options('toggle_default', ['cards', 'list']),
+      }),
+      59
+    )
     .setting(() => check('foot_replies'), 55)
     .setting(() => ({ ...check('foot_views'), help: t('foot_views_help') }), 54)
     .setting(() => check('foot_last'), 53)

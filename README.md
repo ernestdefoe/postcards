@@ -22,14 +22,18 @@ The discussion list as cards. Each discussion's first picture or video is on the
   - There's also a forum-wide default cover.
   - If there's no cover at all, the card shows its tag's color and the first letter of the title. A card never shows a broken image.
 - **Per tag:** turn cards on or off for a tag, and pick its layout.
-- **Members choose:** a button above the list switches between cards and the classic list. The choice is remembered for each member. Admins can turn the button off.
+- **Members choose:** a button above the list switches between cards and the classic list. The choice is remembered for each member. Admins can turn the button off, or keep the classic list as the default and offer cards as the option.
+- **The whole card opens the discussion**, picture included. The author's avatar opens their profile, or the discussion too if you prefer.
+- **Excerpts** on every card, or only on unread sticky discussions, like Flarum's Sticky setting.
 - **View counts built in.** Each viewer counts once per discussion per half hour, crawlers and the author don't count, and no IP address is stored.
   - If FoF Discussion Views or michaelbelgium's Discussion Views is enabled, cards show its count and Postcards' own counter stops.
   - Admin → Tools can import their totals.
-- **A lead card**, if you want one: the first sticky discussion, or simply the first, spans the full width.
+  - Turn the count off and nothing is counted or stored either.
+- **A lead card**, if you want one: the pinned sticky discussion, or simply the first, spans the full width. A sticky you've read goes back to its place in the list as a normal card.
 - **Works with themes and other extensions:**
   - Cards follow your colors and dark mode.
   - Badges, tags and what other extensions add to the list (best answer, polls…) show on the cards.
+  - With [Discussion Participants](https://github.com/ernestdefoe/discussion-participants), everyone who replied shows in the card's footer.
   - Postcards steps aside on themes that draw their own list (Cascade, Studio, Broadsheet and Warren).
 
 ## How it stays light

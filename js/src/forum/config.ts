@@ -13,7 +13,10 @@ export interface PostcardsConfig {
   columns: number;
   ratio: string;
   excerpt: number;
+  excerpt_on: 'all' | 'sticky';
   avatar: boolean;
+  avatar_link: boolean;
+  show_started: boolean;
   featured: 'off' | 'sticky' | 'first';
   show_index: boolean;
   show_tags: boolean;
@@ -21,6 +24,7 @@ export interface PostcardsConfig {
   show_search: boolean;
   show_user: boolean;
   toggle: boolean;
+  toggle_default: 'cards' | 'list';
   foot_replies: boolean;
   foot_views: boolean;
   foot_last: boolean;
@@ -58,6 +62,19 @@ export function cardOf(discussion: Discussion): CardData | null {
 }
 
 const STORAGE_KEY = 'postcards.view';
+
+/**
+ * The view this member sees where cards are on: their own choice, or the
+ * forum's default view for members who haven't chosen (with the toggle on,
+ * the forum can offer cards as an opt-in, flavour1 d/40540/10).
+ */
+export function currentView(): 'cards' | 'list' {
+  const cfg = config();
+
+  if (!cfg?.toggle) return 'cards';
+
+  return viewPreference() ?? (cfg.toggle_default === 'list' ? 'list' : 'cards');
+}
 
 /** 'list' when this member chose the plain list over cards. */
 export function viewPreference(): 'cards' | 'list' | null {
@@ -150,5 +167,5 @@ export function layoutFor(params: DiscussionListParams): Layout | null {
 
   if (!layout) return null;
 
-  return config()?.toggle && viewPreference() === 'list' ? null : layout;
+  return currentView() === 'list' ? null : layout;
 }

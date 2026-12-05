@@ -80,7 +80,8 @@
                 "ernestdefoe/studio",
                 "ernestdefoe/broadsheet",
                 "ernestdefoe/warren",
-                "ernestdefoe/marquee"
+                "ernestdefoe/marquee",
+                "ernestdefoe/discussion-participants"
             ]
         }
     },

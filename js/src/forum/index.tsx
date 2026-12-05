@@ -4,14 +4,13 @@ import DiscussionList from 'flarum/forum/components/DiscussionList';
 import DiscussionListItem from 'flarum/forum/components/DiscussionListItem';
 import IndexPage from 'flarum/forum/components/IndexPage';
 import Button from 'flarum/common/components/Button';
-import Tooltip from 'flarum/common/components/Tooltip';
 import classList from 'flarum/common/utils/classList';
 import type ItemList from 'flarum/common/utils/ItemList';
 import type Mithril from 'mithril';
 import type Discussion from 'flarum/common/models/Discussion';
 import cardView from './card';
 import MasonryPlacer from './masonry';
-import { config, layoutFor, setViewPreference, siteLayoutFor, viewPreference } from './config';
+import { config, currentView, layoutFor, setViewPreference, siteLayoutFor } from './config';
 
 export { default as extend } from './extend';
 
@@ -75,23 +74,24 @@ app.initializers.add('ernestdefoe-postcards', () => {
   extend(IndexPage.prototype, 'actionItems', function (items: ItemList<Mithril.Children>) {
     if (!config()?.toggle || !app.discussions || !siteLayoutFor(app.discussions.getParams())) return;
 
-    const list = viewPreference() === 'list';
+    const list = currentView() === 'list';
     const label = app.translator.trans(
       list ? 'ernestdefoe-postcards.forum.toggle.show_cards' : 'ernestdefoe-postcards.forum.toggle.show_list',
       {},
       true
     );
 
+    // Labelled like core's own toolbar buttons (Refresh, Mark All as Read): a
+    // plain title, so no tooltip is left standing after a tap on a phone.
     items.add(
       'postcardsView',
-      <Tooltip text={label}>
-        <Button
-          className="Button Button--icon PostcardsToggle"
-          icon={list ? 'fas fa-grip' : 'fas fa-list'}
-          aria-label={label}
-          onclick={() => setViewPreference(list ? 'cards' : 'list')}
-        />
-      </Tooltip>,
+      <Button
+        className="Button Button--icon PostcardsToggle"
+        icon={list ? 'fas fa-grip' : 'fas fa-list'}
+        title={label}
+        aria-label={label}
+        onclick={() => setViewPreference(list ? 'cards' : 'list')}
+      />,
       5
     );
   });
@@ -114,11 +114,15 @@ function syncPlacer(list: DiscussionList) {
 }
 
 /**
- * The lead card: the first discussion, or the first sticky one, spans the
- * list's full width with a bigger cover.
+ * The lead card: the first discussion, or the pinned sticky one, spans the
+ * list's full width with a bigger cover. A sticky is pinned only while it
+ * heads the list: on All Discussions Flarum pins unread stickies alone, and a
+ * read one goes back to its place in the list as a normal card (flavour1,
+ * d/40540/10).
  */
 function markFeatured(vdom: Mithril.Vnode<any>, firstPage: Discussion[], mode: string) {
-  const lead = mode === 'first' ? firstPage[0] : mode === 'sticky' ? firstPage.find((d) => d.attribute('isSticky')) : undefined;
+  const first = firstPage[0];
+  const lead = mode === 'first' || (mode === 'sticky' && first?.attribute('isSticky')) ? first : undefined;
 
   if (!lead) return;
 

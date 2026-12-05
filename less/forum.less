@@ -296,8 +296,9 @@ html:not(#x-hi) {
 }
 
 // ── Body ─────────────────────────────────────────────────────────────
+// Not positioned: the title's stretched link (below) must cover the whole
+// card, cover included, so .Postcard is its containing block.
 .Postcard-body {
-  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -391,9 +392,14 @@ html:not(#x-hi) .Postcard .Postcard-link {
 // Everything else you can click sits above the stretched link.
 .Postcard-info,
 .Postcard-foot .DiscussionListItem-count,
+.Postcard-foot .DiscussionParticipants,
 .Postcard-last {
   position: relative;
   z-index: 2;
+}
+// An avatar that isn't a link lets clicks through to the card's link.
+.Postcard-avatar--plain {
+  pointer-events: none;
 }
 
 .Postcard-info {
@@ -471,6 +477,23 @@ html:not(#x-hi) .Postcard .Postcard-link {
     color: var(--primary-color);
     background: none;
     font-weight: 700;
+    cursor: pointer;
+
+    // As in Flarum's list: the solid comment marks it unread, and the check
+    // (mark as read) takes its place on hover. Core scopes this to the row's
+    // own .unread content, which the card replaces.
+    ._checkmark {
+      display: none;
+    }
+    &:hover,
+    &:focus-visible {
+      ._checkmark {
+        display: inline-block;
+      }
+      ._comment {
+        display: none;
+      }
+    }
   }
 }
 .Postcard-views {
@@ -500,6 +523,10 @@ html:not(#x-hi) .Postcard .Postcard-link {
   font-size: 9px;
   line-height: 18px;
 }
+.Postcard-foot .DiscussionParticipants {
+  flex: none;
+  margin: 0;
+}
 .Postcard-unreadDot {
   flex: none;
   width: 8px;
@@ -514,10 +541,14 @@ html:not(#x-hi) .Postcard .Postcard-link {
     .Postcard {
       flex-direction: row;
     }
+    // The picture takes the chosen shape at a row's usual height (190px), so
+    // 2:1 is wider than 16:9 and 1:1 is square, and every row's picture is
+    // the same width. A row whose text needs more room grows taller and crops
+    // the picture a little.
     .Postcard-cover {
-      width: 300px;
+      width: ~'min(calc(190px * (var(--postcard-ratio, 16 / 9))), 45%)';
       aspect-ratio: auto;
-      min-height: 170px;
+      min-height: 190px;
     }
     .Postcard-body {
       padding: 14px 16px 12px 38px;

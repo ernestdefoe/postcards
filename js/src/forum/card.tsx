@@ -140,20 +140,25 @@ function authorView(discussion: Discussion, cfg: PostcardsConfig): Mithril.Child
   const user = discussion.user();
   const avatar = <Avatar user={user || null} />;
 
+  // With avatar_link the avatar is no link of its own, so a click on it falls
+  // through to the card's link and opens the discussion.
   return (
     <div className={'Postcard-author' + (cfg.avatar ? '' : ' Postcard-author--inline')}>
-      {user ? (
+      {user && !cfg.avatar_link ? (
         <Link className="Postcard-avatar" href={app.route.user(user)}>
           {avatar}
         </Link>
       ) : (
-        <span className="Postcard-avatar">{avatar}</span>
+        <span className="Postcard-avatar Postcard-avatar--plain">{avatar}</span>
       )}
       <span className="Postcard-who">
-        <span className="Postcard-name">{username(user)}</span>{' '}
-        {app.translator.trans('ernestdefoe-postcards.forum.card.started', {
-          ago: discussion.createdAt() ? humanTime(discussion.createdAt() as Date) : '',
-        })}
+        <span className="Postcard-name">{username(user)}</span>
+        {cfg.show_started && discussion.createdAt() ? (
+          <span className="Postcard-started">
+            {' '}
+            {app.translator.trans('ernestdefoe-postcards.forum.card.started', { ago: humanTime(discussion.createdAt() as Date) })}
+          </span>
+        ) : null}
       </span>
     </div>
   );
@@ -169,6 +174,10 @@ function excerptView(item: DiscussionListItem, cfg: PostcardsConfig): Mithril.Ch
     return text ? <p className="Postcard-excerpt">{highlight(text, item.highlightRegExp, 175)}</p> : null;
   }
 
+  // "Unread sticky discussions" follows Flarum's Sticky: an excerpt only on a
+  // sticky discussion the member has never read.
+  if (cfg.excerpt_on === 'sticky' && !(discussion.attribute('isSticky') && !discussion.lastReadPostNumber())) return null;
+
   const excerpt = cardOf(discussion)?.excerpt;
 
   return excerpt && cfg.excerpt > 0 ? <p className="Postcard-excerpt">{truncate(excerpt, cfg.excerpt)}</p> : null;
@@ -179,6 +188,7 @@ function footView(item: DiscussionListItem, cfg: PostcardsConfig): Mithril.Child
   const views = cfg.foot_views ? viewCount(discussion) : null;
   const last = discussion.lastPostedUser();
   const showLast = cfg.foot_last && last && (discussion.replyCount() ?? 0) > 0;
+  const Strip = participantStrip(discussion);
 
   return (
     <div className="Postcard-foot">
@@ -189,16 +199,31 @@ function footView(item: DiscussionListItem, cfg: PostcardsConfig): Mithril.Child
         </span>
       ) : null}
       <span className="Postcard-spacer" />
-      {showLast ? (
+      {Strip ? <Strip discussion={discussion} placement="inline" /> : null}
+      {showLast && !Strip ? (
         <span className="Postcard-last">
           <Avatar user={last} className="Postcard-mini" /> <span className="Postcard-lastName">{username(last)}</span>
           {' · '}
           {shortAgo(discussion.lastPostedAt())}
         </span>
       ) : null}
-      {discussion.isUnread() ? <span className="Postcard-unreadDot" aria-hidden="true" /> : null}
+      {/* The reply count already marks an unread discussion, as in Flarum's list. */}
+      {discussion.isUnread() && !cfg.foot_replies ? <span className="Postcard-unreadDot" aria-hidden="true" /> : null}
     </div>
   );
+}
+
+/**
+ * ernestdefoe/discussion-participants' avatar strip, when that extension is
+ * enabled and has participants for this discussion. It takes the place of
+ * "who replied last" (the strip already shows everyone who posted).
+ */
+function participantStrip(discussion: Discussion): any {
+  if (!('ernestdefoe-discussion-participants' in flarum.extensions)) return null;
+
+  const Strip = flarum.reg.get('ernestdefoe-discussion-participants', 'forum/components/ParticipantStrip') as any;
+
+  return Strip?.shouldShow?.(discussion) ? Strip : null;
 }
 
 /**

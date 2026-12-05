@@ -120,6 +120,10 @@ class CardsTest extends PostcardsTestCase
         $this->assertTrue($forum['toggle']);
         $this->assertFalse($forum['show_search']);
         $this->assertNull($forum['defaultCover']);
+        $this->assertSame('all', $forum['excerpt_on']);
+        $this->assertSame('cards', $forum['toggle_default']);
+        $this->assertFalse($forum['avatar_link']);
+        $this->assertTrue($forum['show_started']);
     }
 
     #[Test]

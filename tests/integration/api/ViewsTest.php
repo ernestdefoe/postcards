@@ -33,6 +33,18 @@ class ViewsTest extends PostcardsTestCase
     }
 
     #[Test]
+    public function nothing_is_counted_while_cards_hide_the_count(): void
+    {
+        $this->setting('ernestdefoe-postcards.foot_views', '0');
+        $id = $this->start(2, 'Garden', 'Words');
+
+        $this->get("/api/discussions/$id", 3);
+
+        $this->assertSame(0, (int) Card::query()->find($id)?->view_count);
+        $this->assertSame(0, $this->database()->table('postcards_seen')->count());
+    }
+
+    #[Test]
     public function no_ip_address_or_browser_is_stored(): void
     {
         $id = $this->start(2, 'Garden', 'Words');

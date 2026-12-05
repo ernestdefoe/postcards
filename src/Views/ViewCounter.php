@@ -31,6 +31,11 @@ class ViewCounter
 
     public function count(Discussion $discussion, ServerRequestInterface $request): void
     {
+        // Cards that don't show the count don't need it kept: no write per visit.
+        if ($this->settings->get('ernestdefoe-postcards.foot_views') === '0') {
+            return;
+        }
+
         $actor = RequestUtil::getActor($request);
         $agent = $request->getHeaderLine('User-Agent');
 
