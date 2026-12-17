@@ -81,7 +81,8 @@
                 "ernestdefoe/broadsheet",
                 "ernestdefoe/warren",
                 "ernestdefoe/marquee",
-                "ernestdefoe/discussion-participants"
+                "ernestdefoe/discussion-participants",
+                "datlechin/flarum-link-preview"
             ]
         }
     },
