@@ -86,7 +86,8 @@
         }
     },
     "require-dev": {
-        "ernestdefoe/marquee": "^1.20",
+        "datlechin/flarum-link-preview": "^2.2",
+        "ernestdefoe/marquee": "^1.26.4",
         "ernestdefoe/spoiler-shield": "^1.1",
         "flarum/approval": "^2.0",
         "flarum/markdown": "^2.0",

@@ -17,12 +17,19 @@ final class Pick
         public readonly ?int $height = null,
         public readonly ?string $excerpt = null,
         public readonly ?string $uuid = null,
+        public readonly ?string $link = null,
     ) {
     }
 
     public function withExcerpt(?string $excerpt): self
     {
-        return new self($this->kind, $this->url, $this->width, $this->height, $excerpt, $this->uuid);
+        return new self($this->kind, $this->url, $this->width, $this->height, $excerpt, $this->uuid, $this->link);
+    }
+
+    /** The post's first link, kept only on a pick with no cover of its own. */
+    public function withLink(?string $link): self
+    {
+        return new self($this->kind, $this->url, $this->width, $this->height, $this->excerpt, $this->uuid, $this->kind === 'none' ? $link : null);
     }
 
     /**
@@ -41,12 +48,12 @@ final class Pick
 
         return $file
             ? new self('image', $file['url'], $file['width'], $file['height'], $this->excerpt)
-            : new self('none', null, null, null, $this->excerpt);
+            : new self('none', null, null, null, $this->excerpt, null, $this->link);
     }
 
-    /** @return array{kind: string, url: ?string, width: ?int, height: ?int, excerpt: ?string} */
+    /** @return array{kind: string, url: ?string, width: ?int, height: ?int, excerpt: ?string, link: ?string} */
     public function toRow(): array
     {
-        return ['kind' => $this->kind, 'url' => $this->url, 'width' => $this->width, 'height' => $this->height, 'excerpt' => $this->excerpt];
+        return ['kind' => $this->kind, 'url' => $this->url, 'width' => $this->width, 'height' => $this->height, 'excerpt' => $this->excerpt, 'link' => $this->link];
     }
 }

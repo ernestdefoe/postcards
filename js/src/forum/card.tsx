@@ -89,7 +89,7 @@ function coverView(item: DiscussionListItem, cover: Cover, layout: Layout): Mith
           onerror={brokenImage}
         />
       ) : null}
-      {cover.video ? (
+      {cover.video && config()?.play_badge !== false ? (
         <span className="Postcard-play" aria-hidden="true">
           <Icon name="fas fa-play" />
         </span>

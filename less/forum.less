@@ -196,6 +196,11 @@ html:not(#x-hi) {
   }
 }
 
+// The admin turned the hover lift off: cards stay put, the shadow still answers.
+.Postcards--still .Postcard-item:hover > .Postcard {
+  transform: none;
+}
+
 // ── Cover ────────────────────────────────────────────────────────────
 .Postcard-cover {
   position: relative;

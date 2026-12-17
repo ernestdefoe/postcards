@@ -15,6 +15,10 @@ use DOMNode;
  * never a cover and its text is never an excerpt. Every tag with SPOILER in
  * its name counts (Markdown's >!, BBCode [spoiler], Scribe's details).
  *
+ * A post with neither also gives its first link: a card can show that page's
+ * preview image when the forum asks for it (link_previews, datlechin's Link
+ * Preview fetches it).
+ *
  * Nothing is fetched: a YouTube thumbnail URL is built from the video id, and
  * an image is only ever a URL the browser loads.
  */
@@ -49,7 +53,25 @@ class CoverPicker
 
         $this->remove($doc, fn (DOMElement $el) => str_contains(strtoupper($el->nodeName), 'SPOILER'));
 
-        return $this->firstMedia($doc)->withExcerpt($this->excerpt($doc));
+        $pick = $this->firstMedia($doc)->withExcerpt($this->excerpt($doc));
+
+        // After excerpt(): only links in text it keeps count, so a link inside
+        // a quote, code or another extension's hidden block is never used.
+        return $pick->kind === 'none' ? $pick->withLink($this->firstLink($doc)) : $pick;
+    }
+
+    /** The first web link (http or https) the post's text makes, or null. */
+    private function firstLink(DOMDocument $doc): ?string
+    {
+        foreach ($doc->getElementsByTagName('URL') as $el) {
+            $url = $this->url($el->getAttribute('url'));
+
+            if ($url !== null && preg_match('~^https?://~i', $url)) {
+                return $url;
+            }
+        }
+
+        return null;
     }
 
     private function load(?string $xml): ?DOMDocument

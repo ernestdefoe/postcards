@@ -1,6 +1,7 @@
 import type Discussion from 'flarum/common/models/Discussion';
 import { config, cardOf, type CardData, type Layout } from './config';
 import type Tag from 'ext:flarum/tags/common/models/Tag';
+import { linkImage } from './linkPreview';
 
 /** What the top of a card shows. `url` null means the tag-color panel. */
 export interface Cover {
@@ -33,7 +34,9 @@ export function orderedTags(discussion: Discussion): Tag[] {
  *    book or album it is about, chosen on purpose, where a picture in the post
  *    is often just one of several;
  * 3. the post's own first picture or video;
- * 4. the tag's Postcards cover, its Tag Covers banner, the forum's default
+ * 4. the preview image of the page the post links to, when link preview
+ *    covers are on (linkPreview.ts);
+ * 5. the tag's Postcards cover, its Tag Covers banner, the forum's default
  *    cover, and finally the tag-color panel.
  *
  * A video keeps its play badge whatever picture stands in for it.
@@ -58,6 +61,12 @@ export function coverFor(discussion: Discussion, layout: Layout): Cover {
 
   if (card?.url) {
     return { url: card.url, width: card.width, height: card.height, video, tag };
+  }
+
+  const preview = card?.kind === 'none' && card.link ? linkImage(card.link) : null;
+
+  if (preview) {
+    return { url: preview, width: null, height: null, video, tag };
   }
 
   return { url: tagCover ?? tagCoversBanner(tags) ?? config()?.defaultCover ?? null, width: null, height: null, video, tag };

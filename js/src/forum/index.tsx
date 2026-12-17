@@ -10,7 +10,8 @@ import type Mithril from 'mithril';
 import type Discussion from 'flarum/common/models/Discussion';
 import cardView from './card';
 import MasonryPlacer from './masonry';
-import { config, currentView, layoutFor, setViewPreference, siteLayoutFor } from './config';
+import { config, cardOf, currentView, layoutFor, setViewPreference, siteLayoutFor } from './config';
+import { knownImage } from './linkPreview';
 
 export { default as extend } from './extend';
 
@@ -28,7 +29,9 @@ app.initializers.add('ernestdefoe-postcards', () => {
 
     if (!layout || !cfg || !vdom?.attrs || state.getPages().length === 0) return;
 
-    vdom.attrs.className = classList(vdom.attrs.className, 'Postcards', `Postcards--${layout}`, `Postcards--cols-${cfg.columns}`);
+    vdom.attrs.className = classList(vdom.attrs.className, 'Postcards', `Postcards--${layout}`, `Postcards--cols-${cfg.columns}`, {
+      'Postcards--still': !cfg.hover_lift,
+    });
     vdom.attrs.style = { '--postcard-ratio': cfg.ratio.replace(':', ' / ') };
     markFeatured(vdom, state.getPages()[0]?.items ?? [], cfg.featured);
   });
@@ -51,6 +54,12 @@ app.initializers.add('ernestdefoe-postcards', () => {
   // not only when the discussion does.
   extend(DiscussionListItem.prototype, 'oninit', function (this: DiscussionListItem) {
     this.subtree.check(() => layoutFor(this.attrs.params));
+    // A link preview image that arrived after the card was drawn (linkPreview.ts).
+    this.subtree.check(() => {
+      const link = cardOf(this.attrs.discussion)?.link;
+
+      return link ? knownImage(link) : null;
+    });
   });
 
   extend(DiscussionListItem.prototype, 'elementAttrs', function (this: DiscussionListItem, attrs: { className?: string }) {

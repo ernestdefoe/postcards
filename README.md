@@ -18,11 +18,13 @@ The discussion list as cards. Each discussion's first picture or video is on the
   - a YouTube video shows its thumbnail and a play badge. Nothing is fetched to make it.
   - a discussion linked to a movie, show, game, book or album with [Marquee](https://github.com/ernestdefoe/marquee) shows that title's poster (or its wide backdrop on phones, Grid and Wide), ahead of a picture in the post.
   - A picture inside a spoiler is never used, and neither is spoiler text in the excerpt.
+  - Optional, with datlechin's [Link Preview](https://github.com/datlechin/flarum-link-preview): a post with no picture or video shows the preview image of the first page it links to. Link Preview fetches it (its block and allow lists and rate limit apply), and members who hide link previews see the usual cover.
 - **Tag covers:** upload a cover for any tag. Choose whether it's used only when a discussion has no picture or video of its own, or always, instead of the post's.
   - There's also a forum-wide default cover.
   - If there's no cover at all, the card shows its tag's color and the first letter of the title. A card never shows a broken image.
 - **Per tag:** turn cards on or off for a tag, and pick its layout.
 - **Members choose:** a button above the list switches between cards and the classic list. The choice is remembered for each member. Admins can turn the button off, or keep the classic list as the default and offer cards as the option.
+- **Hover and badges your way:** turn off the lift when a card is under the pointer, or the play button on video covers.
 - **The whole card opens the discussion**, picture included. The author's avatar opens their profile, or the discussion too if you prefer.
 - **Excerpts** on every card, or only on unread sticky discussions, like Flarum's Sticky setting.
 - **View counts built in.** Each viewer counts once per discussion per half hour, crawlers and the author don't count, and no IP address is stored.

@@ -54,7 +54,10 @@ return [
         ->default('ernestdefoe-postcards.toggle_default', 'cards')
         ->default('ernestdefoe-postcards.foot_replies', '1')
         ->default('ernestdefoe-postcards.foot_views', '1')
-        ->default('ernestdefoe-postcards.foot_last', '1'),
+        ->default('ernestdefoe-postcards.foot_last', '1')
+        ->default('ernestdefoe-postcards.play_badge', '1')
+        ->default('ernestdefoe-postcards.hover_lift', '1')
+        ->default('ernestdefoe-postcards.link_previews', '0'),
 
     (new Extend\Model(Discussion::class))
         ->hasOne('postcardsCard', Card::class, 'discussion_id')
@@ -78,7 +81,8 @@ return [
         ->registerPreference('postcardsView', fn ($value) => in_array($value, ['cards', 'list'], true) ? $value : null),
 
     (new Extend\Event())
-        ->subscribe(Listener\RefreshCard::class),
+        ->subscribe(Listener\RefreshCard::class)
+        ->listen(Flarum\Settings\Event\Saved::class, Listener\RebuildForLinks::class),
 
     // Existing discussions get their covers when Postcards is enabled.
     new FirstBuild(),

@@ -104,4 +104,32 @@ class CoverPickerTest extends TestCase
         $this->assertLessThanOrEqual(CoverPicker::EXCERPT_MAX + 1, mb_strlen($excerpt));
         $this->assertStringEndsWith('word…', $excerpt);
     }
+
+    #[Test]
+    public function a_post_without_a_picture_or_video_keeps_its_first_web_link(): void
+    {
+        $pick = $this->picker->pick('<r><p>Mail <EMAIL email="a@b.test">me</EMAIL>, read <URL url="https://news.example/story">this</URL> and <URL url="https://other.example/">that</URL></p></r>');
+
+        $this->assertSame('none', $pick->kind);
+        $this->assertSame('https://news.example/story', $pick->link);
+        $this->assertSame('https://news.example/story', $pick->toRow()['link']);
+    }
+
+    #[Test]
+    public function a_link_in_a_quote_code_spoiler_or_hidden_block_is_never_used(): void
+    {
+        $pick = $this->picker->pick('<r><QUOTE><URL url="https://quoted.example/">q</URL></QUOTE><REPLY2SEE><URL url="https://hidden.example/">h</URL></REPLY2SEE><SPOILER><URL url="https://spoiler.example/">s</URL></SPOILER><p>Only text, and a <URL url="javascript:alert(1)">bad one</URL></p></r>');
+
+        $this->assertNull($pick->link);
+    }
+
+    #[Test]
+    public function a_post_with_its_own_picture_or_video_keeps_no_link(): void
+    {
+        $image = $this->picker->pick('<r><p><URL url="https://news.example/">x</URL></p><IMG src="https://example.com/cat.jpg"/></r>');
+        $video = $this->picker->pick('<r><p><URL url="https://news.example/">x</URL></p><VIMEO id="1" url="https://vimeo.com/1"/></r>');
+
+        $this->assertNull($image->link);
+        $this->assertNull($video->link);
+    }
 }

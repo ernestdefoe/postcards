@@ -15,6 +15,7 @@ use Flarum\Database\AbstractModel;
  * @property int|null $width
  * @property int|null $height
  * @property string|null $excerpt
+ * @property string|null $link the first link, on a card with no picture or video
  * @property int $view_count
  * @property Carbon|null $updated_at
  */
@@ -28,7 +29,7 @@ class Card extends AbstractModel
 
     public $timestamps = false;
 
-    protected $fillable = ['discussion_id', 'kind', 'url', 'width', 'height', 'excerpt', 'view_count', 'updated_at'];
+    protected $fillable = ['discussion_id', 'kind', 'url', 'width', 'height', 'excerpt', 'link', 'view_count', 'updated_at'];
 
     protected $casts = [
         'discussion_id' => 'integer',

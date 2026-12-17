@@ -28,6 +28,9 @@ export interface PostcardsConfig {
   foot_replies: boolean;
   foot_views: boolean;
   foot_last: boolean;
+  play_badge: boolean;
+  hover_lift: boolean;
+  link_previews: boolean;
   defaultCover: string | null;
 }
 
@@ -38,6 +41,8 @@ export interface CardData {
   width: number | null;
   height: number | null;
   excerpt: string | null;
+  /** The first post's first link, sent only for a card with no picture or video when link preview covers are on. */
+  link?: string | null;
   views: number;
 }
 

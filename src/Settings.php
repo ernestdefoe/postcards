@@ -34,5 +34,8 @@ final class Settings
         'foot_replies' => 'bool',
         'foot_views' => 'bool',
         'foot_last' => 'bool',
+        'play_badge' => 'bool',
+        'hover_lift' => 'bool',
+        'link_previews' => 'bool',
     ];
 }

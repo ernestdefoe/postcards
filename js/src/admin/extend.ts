@@ -92,6 +92,9 @@ export default [
     .setting(() => check('foot_replies'), 55)
     .setting(() => ({ ...check('foot_views'), help: t('foot_views_help') }), 54)
     .setting(() => check('foot_last'), 53)
+    .setting(() => ({ ...check('play_badge'), help: t('play_badge_help') }), 52)
+    .setting(() => ({ ...check('hover_lift'), help: t('hover_lift_help') }), 51)
+    .setting(() => ({ ...check('link_previews'), help: t('link_previews_help') }), 50)
     .customSetting(() => m(CoversSetting), 40)
     .customSetting(() => m(ToolsSetting), 30),
 ];

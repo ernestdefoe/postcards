@@ -5,6 +5,8 @@ namespace ErnestDefoe\Postcards\Api;
 use ErnestDefoe\Postcards\Card;
 use Flarum\Api\Schema;
 use Flarum\Discussion\Discussion;
+use Flarum\Extension\ExtensionManager;
+use Flarum\Settings\SettingsRepositoryInterface;
 
 /**
  * `postcards` on a discussion: {kind, url, width, height, excerpt, views}.
@@ -12,7 +14,7 @@ use Flarum\Discussion\Discussion;
  * 🚨 Privacy gate: the cover and excerpt come from the first post, so they are
  * sent only when the viewer may see that post (VisibleFirstPost loads it
  * through core's visibility scope). Otherwise the card has its view count and
- * nothing from the post.
+ * nothing from the post (its first link included).
  *
  * 🚨 Only present where the card was eager-loaded (the discussion list), and
  * ABSENT everywhere else. A discussion serialized as some post's
@@ -22,6 +24,14 @@ use Flarum\Discussion\Discussion;
  */
 class DiscussionFields
 {
+    private ?bool $links = null;
+
+    public function __construct(
+        private SettingsRepositoryInterface $settings,
+        private ExtensionManager $extensions,
+    ) {
+    }
+
     public function __invoke(): array
     {
         return [
@@ -39,7 +49,7 @@ class DiscussionFields
         }
 
         if (! $postVisible) {
-            return ['kind' => 'none', 'url' => null, 'width' => null, 'height' => null, 'excerpt' => null, 'views' => $card->view_count];
+            return ['kind' => 'none', 'url' => null, 'width' => null, 'height' => null, 'excerpt' => null, 'link' => null, 'views' => $card->view_count];
         }
 
         return [
@@ -48,7 +58,19 @@ class DiscussionFields
             'width' => $card->width,
             'height' => $card->height,
             'excerpt' => $card->excerpt,
+            'link' => $this->links() ? $card->link : null,
             'views' => $card->view_count,
         ];
+    }
+
+    /**
+     * Whether cards send their first link, for its preview image: only when
+     * the admin turned that on and datlechin's Link Preview is there to fetch
+     * it. Read once per request.
+     */
+    private function links(): bool
+    {
+        return $this->links ??= $this->settings->get('ernestdefoe-postcards.link_previews') === '1'
+            && $this->extensions->isEnabled('datlechin-link-preview');
     }
 }

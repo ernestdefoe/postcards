@@ -18,7 +18,7 @@ use Flarum\Post\Post;
  */
 class CardWriter
 {
-    private const COVER_COLUMNS = ['kind', 'url', 'width', 'height', 'excerpt', 'updated_at'];
+    private const COVER_COLUMNS = ['kind', 'url', 'width', 'height', 'excerpt', 'link', 'updated_at'];
 
     public function __construct(
         private CoverPicker $picker,
