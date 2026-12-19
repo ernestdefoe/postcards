@@ -69,6 +69,8 @@ export default class MasonryPlacer {
     this.list.setAttribute(PLACED, '');
 
     const gap = parseFloat(style.getPropertyValue('--postcard-gap')) || 16;
+    // Cards are pinned at the start edge (the right in a right-to-left forum), so columns count from there.
+    const sign = style.direction === 'rtl' ? -1 : 1;
     const width = (this.list.clientWidth - gap * (columns - 1)) / columns;
     const items = this.items();
     const heights = items.map((item) => item.offsetHeight); // read
@@ -88,7 +90,7 @@ export default class MasonryPlacer {
       return position;
     });
 
-    items.forEach((item, i) => (item.style.transform = `translate(${positions[i][0]}px, ${positions[i][1]}px)`)); // write
+    items.forEach((item, i) => (item.style.transform = `translate(${sign * positions[i][0]}px, ${positions[i][1]}px)`)); // write
     this.list.style.height = `${Math.max(0, Math.max(...tops) - gap)}px`;
   }
 

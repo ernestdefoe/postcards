@@ -69,7 +69,7 @@ html:not(#x-hi) {
     > li {
       position: absolute;
       top: 0;
-      left: 0;
+      inset-inline-start: 0;
       margin: 0;
       width: ~'calc((100% - (var(--postcard-cols) - 1) * var(--postcard-gap)) / var(--postcard-cols))';
     }
@@ -128,7 +128,7 @@ html:not(#x-hi) {
   .Postcards .DiscussionListItem.Postcard-item .DiscussionListItem-controls {
     position: absolute;
     top: 8px;
-    right: 8px;
+    inset-inline-end: 8px;
     z-index: 4;
 
     > .Dropdown-toggle {
@@ -172,7 +172,7 @@ html:not(#x-hi) {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 4px;
     background: var(--primary-color);
     z-index: 3;
@@ -213,7 +213,7 @@ html:not(#x-hi) {
   .DiscussionListItem-badges {
     position: absolute;
     top: 8px;
-    left: 8px;
+    inset-inline-start: 8px;
     margin: 0;
     display: flex;
     gap: 4px;
@@ -259,7 +259,7 @@ html:not(#x-hi) {
 }
 .Postcard-tagName {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   bottom: 8px;
   max-width: 60%;
   overflow: hidden;
@@ -292,7 +292,7 @@ html:not(#x-hi) {
     place-items: center;
     width: 52px;
     height: 52px;
-    padding-left: 4px;
+    padding-inline-start: 4px;
     border-radius: 50%;
     font-size: 20px;
     color: #fff;
@@ -556,17 +556,18 @@ html:not(#x-hi) .Postcard .Postcard-link {
       min-height: 190px;
     }
     .Postcard-body {
-      padding: 14px 16px 12px 38px;
+      padding-block: 14px 12px;
+      padding-inline: 38px 16px;
     }
     .Postcard-author {
       align-items: center;
       margin-top: 0;
     }
     .Postcard-avatar {
-      margin-left: -60px;
+      margin-inline-start: -60px;
     }
     .Postcard-author--inline .Postcard-avatar {
-      margin-left: 0;
+      margin-inline-start: 0;
     }
     .Postcard-title {
       font-size: 17px;
